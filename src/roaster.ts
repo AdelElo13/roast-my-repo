@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
 import type { RepoAnalysis } from "./analyzer.js";
 
 export interface RoastResult {
@@ -129,6 +130,21 @@ async function roastWithAnthropic(analysis: RepoAnalysis): Promise<RoastResult> 
   return parseRoastResponse(text);
 }
 
+async function roastWithOpenAI(analysis: RepoAnalysis): Promise<RoastResult> {
+  const client = new OpenAI();
+  const response = await client.chat.completions.create({
+    model: "gpt-5.4",
+    max_completion_tokens: 2000,
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: buildUserPrompt(analysis) },
+    ],
+  });
+
+  const text = response.choices[0]?.message?.content || "";
+  return parseRoastResponse(text);
+}
+
 async function detectOllamaModel(): Promise<string> {
   if (process.env.OLLAMA_MODEL) return process.env.OLLAMA_MODEL;
 
@@ -194,18 +210,18 @@ async function roastWithOllama(analysis: RepoAnalysis): Promise<RoastResult> {
   throw lastError || new Error("Failed to generate roast");
 }
 
-export type Provider = "anthropic" | "ollama";
+export type Provider = "anthropic" | "openai" | "ollama";
 
 export function detectProvider(): Provider {
   if (process.env.ANTHROPIC_API_KEY) return "anthropic";
+  if (process.env.OPENAI_API_KEY) return "openai";
   return "ollama";
 }
 
 export async function roastRepo(analysis: RepoAnalysis, provider?: Provider): Promise<RoastResult> {
   const p = provider || detectProvider();
 
-  if (p === "anthropic") {
-    return roastWithAnthropic(analysis);
-  }
+  if (p === "anthropic") return roastWithAnthropic(analysis);
+  if (p === "openai") return roastWithOpenAI(analysis);
   return roastWithOllama(analysis);
 }

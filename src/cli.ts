@@ -20,7 +20,8 @@ function printUsage(): void {
   console.log("  npx roast-my-repo facebook/react");
   console.log("");
   console.log(`${chalk.bold("Providers (auto-detected):")}`);
-  console.log("  ANTHROPIC_API_KEY   Claude (best quality)");
+  console.log("  ANTHROPIC_API_KEY   Claude Sonnet 4.6 (Anthropic)");
+  console.log("  OPENAI_API_KEY      GPT-5.4 (OpenAI)");
   console.log("  Ollama running      Local LLM (free, no key needed)");
   console.log("");
 }
@@ -45,10 +46,13 @@ async function main(): Promise<void> {
       console.log(BANNER);
       console.log(chalk.red("  No AI provider found!"));
       console.log("");
-      console.log(chalk.white("  Option 1: Set ANTHROPIC_API_KEY"));
+      console.log(chalk.white("  Option 1: Set OPENAI_API_KEY"));
+      console.log(chalk.gray("    Get one at https://platform.openai.com"));
+      console.log("");
+      console.log(chalk.white("  Option 2: Set ANTHROPIC_API_KEY"));
       console.log(chalk.gray("    Get one at https://console.anthropic.com"));
       console.log("");
-      console.log(chalk.white("  Option 2: Run Ollama locally (free)"));
+      console.log(chalk.white("  Option 3: Run Ollama locally (free)"));
       console.log(chalk.gray("    brew install ollama && ollama pull llama3.2"));
       console.log("");
       process.exit(1);
@@ -56,7 +60,8 @@ async function main(): Promise<void> {
   }
 
   console.log(BANNER);
-  console.log(chalk.gray(`  Using: ${provider === "anthropic" ? "Claude (Anthropic)" : "Ollama (local)"}`));
+  const providerLabel = provider === "anthropic" ? "Claude Sonnet 4.6 (Anthropic)" : provider === "openai" ? "GPT-5.4 (OpenAI)" : "Ollama (local)";
+  console.log(chalk.gray(`  Using: ${providerLabel}`));
   console.log("");
 
   // Clone
