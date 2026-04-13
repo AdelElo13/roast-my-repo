@@ -1,5 +1,8 @@
 # 🔥 roast-my-repo
 
+[![npm version](https://img.shields.io/npm/v/roast-my-repo)](https://www.npmjs.com/package/roast-my-repo)
+[![npm downloads](https://img.shields.io/npm/dw/roast-my-repo)](https://www.npmjs.com/package/roast-my-repo)
+
 AI-powered brutal code roasts for your GitHub repos. One command, zero mercy.
 
 ```bash

@@ -122,5 +122,9 @@ export function displayRoast(roast: RoastResult): void {
       "  Share your roast! Screenshot this and post to X with #roastmyrepo",
     ),
   );
+  console.log(
+    chalk.gray(
+      "  Enjoyed it? ") + chalk.yellow("★ Star us: ") + chalk.cyan("https://github.com/AdelElo13/roast-my-repo"),
+  );
   console.log("");
 }
